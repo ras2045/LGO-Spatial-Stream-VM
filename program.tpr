@@ -1,0 +1,16 @@
+; ========================================================
+; TPR ZETA ZERO WINDOW / DCI VERIFICATION SCRIPT
+; ========================================================
+
+; Anchor pointer directly at the Left Lobe X-Center
+%define ZETA_ZERO_LEFT_CENTER 0x400
+%define SEED_TOKEN            0x00000000DEADC001
+
+LOAD_IMM tB, ZETA_ZERO_LEFT_CENTER    ; Track pointer to X-axis midpoint (1024)
+LOAD_IMM tA, SEED_TOKEN               ; Inject pristine verification signature
+
+; Apply Impedance at the dead center crossing
+DCI      tA, tB                       ; Triggers the 1.625 DCI calculation logic
+
+; Cache result for state audit verification
+MOV      tTMP, tA

@@ -1,0 +1,14 @@
+# Base Binary Filtering
+/*
+!/*.*
+!/**/
+!/LICENSE
+
+# Explicit Overrides (Keep these out no matter what)
+*.log
+bitmonero.log
+p2pstate.bin
+*.crt
+*.key
+lmdb/
+*.mdb

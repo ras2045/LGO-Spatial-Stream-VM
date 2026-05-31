@@ -1,0 +1,11 @@
+; ========================================================
+; MULTI-LOBE GEOMETRIC FOLD TEST ROUTINE
+; ========================================================
+%define RECTIFY_NODE 1024
+%define SEED_TOKEN   0x00000000DEADC001
+
+LOAD_IMM tB, RECTIFY_NODE
+LOAD_IMM tA, SEED_TOKEN
+
+; Fold token from Left Lobe to Right Lobe instantly
+FOLD     tA, tB
